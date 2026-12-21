@@ -1,0 +1,59 @@
+version: "v0.4"
+project:
+  name: "The covering number C(17, 11, 4) is 15"
+  description: >-
+    Fifteen 11-element subsets of a 17-element set suffice to contain every
+    4-element subset, and no family of at most fourteen does. The proof
+    gives a witness and excludes smaller covers using point degrees,
+    finite classifications and exact integer inequalities.
+  authors: ["Yushi Miyashiro"]
+  responsible_maintainers: ["Yushi Miyashiro"]
+  license: MIT
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B40"]
+sources:
+  - title: "The Covering Number C(17, 11, 4): Structural Reductions and Exact Integer Certificates"
+    authors: ["Yushi Miyashiro"]
+    id: "10.5281/zenodo.23695204"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.23695204"
+    relationship: formalizes
+    note: "Formalizes the main result of the preprint, without assuming the correctness of external searches."
+    author_endorsement: participated
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25405627"
+    relationship: adapts
+    note: "Reorganizes imports and declaration visibility for Lean modules and separates the challenge from its proof."
+status:
+  scope: "Both bounds are proved. No claim of priority, uniqueness or generalization is made."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT family"]
+      framework: "ChatGPT and Codex"
+      tool_setup: "AI agents developed Lean proofs, generated finite certificates, ran checks and adapted the modular sources for Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud computing"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Human-directed research with substantial AI assistance throughout proof development and verification. A complete model-by-model breakdown is unavailable."
+fidelity:
+  divergences: "No known difference in the claimed minimum. The statement expresses both bounds directly. The proof does not formalize every intermediate computation in the paper."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The original archive includes kernel replay and external checker logs. No independent scholarly peer review is claimed. The one intentional hole is in Challenge only."
+alignment:
+  statements:
+    - source: "Main covering number result"
+      lean: exact15_expanded
+      module: Solution
+      status: proved
+      note: "Fin 17 labels the points. A Finset of blocks discards repetitions, which cannot improve a minimum."
+acknowledgements: "Lean and Mathlib. The 15-block upper bound was known previously."
